@@ -43,14 +43,14 @@ O sistema adota uma arquitetura de cliente-servidor com controle rigoroso de ace
 
 ## 🚀 Como Executar
 
-### Backend (Java 21 e PostgreSQL)
+### Backend (JDK 21 e PostgreSQL)
 
 ```bash
 git clone https://github.com/rodolfocfelis/PertoDeMim.git
 cd PertoDeMim
 ```
 
-Crie um banco PostgreSQL e configure no ambiente `DB_URL` (JDBC), `DB_USER`, `DB_PASSWORD` e `JWT_SECRET` (segredo forte). A aplicação não inclui credenciais reais. Para criar o administrador inicial, defina `BOOTSTRAP_ADMIN_EMAIL` e `BOOTSTRAP_ADMIN_PASSWORD` antes de iniciar pela primeira vez. Cadastro público permite apenas USER e PROFESSIONAL.
+Instale o JDK 21 completo (não apenas o Java Runtime) e confirme com `javac -version`. Crie um banco PostgreSQL e configure no ambiente `DB_URL` (JDBC), `DB_USER`, `DB_PASSWORD` e `JWT_SECRET` (segredo forte). A aplicação não inclui credenciais reais. Para criar o administrador inicial, defina `BOOTSTRAP_ADMIN_EMAIL` e `BOOTSTRAP_ADMIN_PASSWORD` antes de iniciar pela primeira vez. Cadastro público permite apenas USER e PROFESSIONAL.
 
 Execute `./mvnw spring-boot:run` (no Windows, `mvnw.cmd spring-boot:run`). A API inicia na porta 8080.
 
@@ -73,6 +73,8 @@ Acesse `http://127.0.0.1:4200`. O proxy local encaminha `/api` ao Spring Boot. C
 Na raiz: `./mvnw -Dtest=ProfessionalServiceTest,AccountDetailsServiceTest,RequestWorkflowTest test` (PowerShell: coloque o argumento `-Dtest=...` entre aspas).
 
 Na pasta Angular: `npm run build` e `npm test -- --watch=false`. A última execução passou com 27 testes Angular e 10 testes Java selecionados. O teste de contexto Spring completo depende de PostgreSQL e das variáveis de ambiente.
+
+O GitHub Actions roda a suíte Java com um PostgreSQL descartável e compila e testa o Angular nas pull requests e em pushes na branch principal. Os valores usados no CI são exclusivos desse banco de teste.
 
 Dados, contas, serviços e avaliações de demonstração criados no PostgreSQL local não fazem parte do código versionado. O histórico detalhado está em [CHANGELOG_REFATORACAO.md](CHANGELOG_REFATORACAO.md).
 
